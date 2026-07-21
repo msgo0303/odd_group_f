@@ -1,25 +1,28 @@
+<html vid="0">
 
-<html vid="0"><head vid="1">
+<head vid="1">
     <meta charset="UTF-8" vid="2">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
     <title vid="4">Sanctuary | Slow Exploration</title>
-    
-    
+
+
     <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;display=swap"
+        rel="stylesheet" vid="7">
 
     <style vid="8">
         :root {
-            
+
             --c-bg-base: #6B655B;
             --c-bg-overlay: rgba(107, 101, 91, 0.85);
             --c-text-main: #ffffff;
             --c-text-muted: rgba(255, 255, 255, 0.7);
-            
+
             --ease-fluid: cubic-bezier(0.25, 1, 0.5, 1);
-            
-            
+
+
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Manrope', sans-serif;
         }
@@ -28,7 +31,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            cursor: none; 
+            cursor: none;
         }
 
         body {
@@ -47,7 +50,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            
+
             background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2560&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
@@ -64,25 +67,21 @@
             background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2560&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
-            
-            
+
+
             filter: blur(30px) brightness(0.8) sepia(0.3);
-            transform: scale(1.1); 
+            transform: scale(1.1);
             z-index: 2;
-            
-            mask-image: radial-gradient(
-                circle 350px at var(--x, 50%) var(--y, 50%),
-                transparent 0%,
-                black 100%
-            );
-            -webkit-mask-image: radial-gradient(
-                circle 350px at var(--x, 50%) var(--y, 50%),
-                transparent 0%,
-                black 100%
-            );
+
+            mask-image: radial-gradient(circle 350px at var(--x, 50%) var(--y, 50%),
+                    transparent 0%,
+                    black 100%);
+            -webkit-mask-image: radial-gradient(circle 350px at var(--x, 50%) var(--y, 50%),
+                    transparent 0%,
+                    black 100%);
         }
 
-        
+
         .noise-overlay {
             position: absolute;
             top: 0;
@@ -96,7 +95,7 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
-        
+
         .noise-overlay::after {
             content: '';
             position: absolute;
@@ -117,7 +116,7 @@
             flex-direction: column;
             justify-content: space-between;
             padding: 4rem 5rem;
-            pointer-events: none; 
+            pointer-events: none;
         }
 
         .nav-text {
@@ -132,7 +131,7 @@
             text-decoration: none;
             mix-blend-mode: normal;
         }
-        
+
         .nav-text:hover {
             opacity: 0.6;
         }
@@ -142,7 +141,7 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             padding-bottom: 1.5rem;
         }
 
@@ -204,14 +203,14 @@
             height: 12px;
             background: transparent;
             border-radius: 50%;
-            border: 1px solid rgba(255,255,255,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.6);
             transition: all 0.6s var(--ease-fluid);
             box-shadow: none;
             position: relative;
             overflow: visible;
         }
 
-        
+
         .orb-btn::before {
             content: '';
             position: absolute;
@@ -220,7 +219,7 @@
             transform: translate(-50%, -50%);
             width: 40px;
             height: 40px;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 50%;
             transition: width 0.4s var(--ease-fluid), height 0.4s var(--ease-fluid), border-color 0.4s;
         }
@@ -243,15 +242,15 @@
         }
 
         .orb-btn:hover {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             transform: scale(1);
-            border-color: rgba(255,255,255,0.9);
+            border-color: rgba(255, 255, 255, 0.9);
         }
-        
+
         .orb-btn:hover::before {
             width: 50px;
             height: 50px;
-            border-color: rgba(255,255,255,0.4);
+            border-color: rgba(255, 255, 255, 0.4);
         }
 
         .label-enter {
@@ -296,8 +295,15 @@
         }
 
         @keyframes fadeInSlow {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .coords {
@@ -308,18 +314,27 @@
             font-variant-numeric: tabular-nums;
             font-size: 0.7rem;
             letter-spacing: 0.1em;
-            color: rgba(255,255,255,0.4);
-        }
-        
-        
-        @media (max-width: 768px) {
-            .prompt-main { font-size: 3rem; }
-            .ui-layer { padding: 2rem; }
-            .coords { left: 2rem; bottom: 2rem; }
+            color: rgba(255, 255, 255, 0.4);
         }
 
+
+        @media (max-width: 768px) {
+            .prompt-main {
+                font-size: 3rem;
+            }
+
+            .ui-layer {
+                padding: 2rem;
+            }
+
+            .coords {
+                left: 2rem;
+                bottom: 2rem;
+            }
+        }
     </style>
 </head>
+
 <body vid="9">
 
     <div class="layer-sharp" vid="10"></div>
@@ -327,9 +342,9 @@
     <div class="noise-overlay" vid="12"></div>
 
     <div class="ui-layer" vid="13">
-        
+
         <header class="header-top" vid="14">
-            <a href="#" class="nav-text brand" vid="15">Sanctuary</a>
+            <a href="#" class="nav-text brand" vid="15">Odd</a>
             <div style="display: flex; gap: 3rem;" vid="16">
                 <a href="#" class="nav-text" vid="17">Journal</a>
                 <a href="#" class="nav-text" vid="18">Sound On</a>
@@ -337,8 +352,8 @@
         </header>
 
         <main class="hero-text" vid="19">
-            <h1 class="prompt-main" vid="20"><i vid="21">silence</i> is a luxury</h1>
-            <p class="prompt-sub" vid="22">Where would you like to go?</p>
+            <h1 class="prompt-main" vid="20"><i vid="21">We like this</i> odd</h1>
+            <p class="prompt-sub" vid="22">what would you like to make?</p>
         </main>
 
         <div class="coords" vid="23">
@@ -359,7 +374,7 @@
         const blurLayer = document.querySelector('.layer-blur');
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
-        
+
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let cursorX = window.innerWidth / 2;
@@ -368,14 +383,14 @@
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-            
+
             cursorDot.style.left = `${mouseX}px`;
             cursorDot.style.top = `${mouseY}px`;
         });
 
         function animate() {
             const ease = 0.1;
-            
+
             cursorX += (mouseX - cursorX) * ease;
             cursorY += (mouseY - cursorY) * ease;
 
@@ -401,14 +416,14 @@
         orb.addEventListener('mousedown', () => {
             cursorOutline.style.width = '12px';
             cursorOutline.style.height = '12px';
-            
+
             mainText.style.transition = 'opacity 1s ease';
             mainText.style.opacity = '0';
             subText.style.transition = 'opacity 1s ease';
             subText.style.opacity = '0';
-            
+
             pressTimer = setTimeout(() => {
-                window.location.reload(); 
+                window.location.reload();
             }, 1500);
         });
 
@@ -416,7 +431,7 @@
             clearTimeout(pressTimer);
             cursorOutline.style.width = '32px';
             cursorOutline.style.height = '32px';
-            
+
             mainText.style.opacity = '1';
             subText.style.opacity = '1';
         });
@@ -428,6 +443,8 @@
     </script>
 
 
-</body></html>
+</body>
+
+</html>
 
 ```
