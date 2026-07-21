@@ -1980,7 +1980,7 @@
       }
     });
   
-    // 리뷰 세션 중앙 무한 카러셀 & 강조 스크립트
+    // 리뷰 세션 중앙 무한 카러셀 & 강조 & 드래그/스마트 스와이프 지원 스크립트
     (function initVoiceCarousel() {
       const container = document.querySelector('.voice-scroll');
       if (!container) return;
@@ -2023,6 +2023,11 @@
         updateCarousel();
       }
 
+      function prevSlide() {
+        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
+        updateCarousel();
+      }
+
       function startAutoPlay() {
         stopAutoPlay();
         autoTimer = setInterval(nextSlide, 3200);
@@ -2032,11 +2037,55 @@
         if (autoTimer) clearInterval(autoTimer);
       }
 
+      // Touch & Mouse Drag Swipe Support
+      let startX = 0;
+      let isDragging = false;
+      let currentDragOffset = 0;
+
+      const getTouchX = (e) => (e.touches ? e.touches[0].clientX : e.clientX);
+
+      const onStart = (e) => {
+        isDragging = true;
+        startX = getTouchX(e);
+        stopAutoPlay();
+      };
+
+      const onMove = (e) => {
+        if (!isDragging) return;
+        const currentX = getTouchX(e);
+        currentDragOffset = currentX - startX;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        const threshold = 35; // minimum swipe distance in px
+        if (currentDragOffset < -threshold) {
+          nextSlide();
+        } else if (currentDragOffset > threshold) {
+          prevSlide();
+        } else {
+          updateCarousel();
+        }
+        currentDragOffset = 0;
+        startAutoPlay();
+      };
+
+      container.addEventListener('touchstart', onStart, { passive: true });
+      container.addEventListener('touchmove', onMove, { passive: true });
+      container.addEventListener('touchend', onEnd);
+
+      container.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
       cards.forEach((card, idx) => {
         card.addEventListener('click', () => {
-          currentIndex = idx;
-          updateCarousel();
-          startAutoPlay();
+          if (Math.abs(currentDragOffset) < 10) {
+            currentIndex = idx;
+            updateCarousel();
+            startAutoPlay();
+          }
         });
       });
 
